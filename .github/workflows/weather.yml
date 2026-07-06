@@ -1,0 +1,30 @@
+name: Daily Telegram Weather
+
+on:
+  schedule:
+    - cron: "0 8 * * *"
+      timezone: "Asia/Singapore"
+  workflow_dispatch:
+
+jobs:
+  send-weather:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Send weather to Telegram
+        run: node weather-bot.js
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          LATITUDE: "1.3521"
+          LONGITUDE: "103.8198"
+          LOCATION_NAME: "Singapore"
+          TIMEZONE: "Asia/Singapore"
